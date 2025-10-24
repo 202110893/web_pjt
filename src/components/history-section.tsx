@@ -45,7 +45,7 @@ export function HistorySection({ histories }: HistorySectionProps) {
       className="min-h-screen bg-black text-white py-20 px-6 relative"
     >
       <div className="max-w-6xl mx-auto">
-        <h2 className="text-4xl md:text-5xl font-bold mb-20 text-center">연혁</h2>
+        <h2 className="text-4xl md:text-5xl font-bold mb-20 text-center">Company History</h2>
 
         <div className="relative">
           {/* Timeline line */}

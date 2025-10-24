@@ -1,17 +1,34 @@
 "use client"
 
 import Link from "next/link"
-import { useState } from "react"
+import { useLanguage } from "@/contexts/LanguageContext"
 
 export function Header() {
-  const [language, setLanguage] = useState<"ko" | "en">("ko")
+  const { language, toggleLanguage } = useLanguage()
+
+  const translations = {
+    ko: {
+      about: "회사소개",
+      solution: "솔루션",
+      contact: "Contact Us",
+      langButton: "EN",
+    },
+    en: {
+      about: "About",
+      solution: "Solutions",
+      contact: "Contact Us",
+      langButton: "한글",
+    },
+  }
+
+  const t = translations[language]
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-sm border-b border-white/10">
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2">
+          <Link href={language === "ko" ? "/" : "/en"} className="flex items-center gap-2">
             <div className="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center">
               <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5" xmlns="http://www.w3.org/2000/svg">
                 <path
@@ -26,21 +43,43 @@ export function Header() {
 
           {/* Navigation */}
           <nav className="flex items-center gap-8">
-            <Link href="#about" className="text-white hover:text-blue-400 transition-colors">
-              회사소개
-            </Link>
-            <Link href="#solution" className="text-white hover:text-blue-400 transition-colors">
-              솔루션
-            </Link>
-            <Link href="#contact" className="text-white hover:text-blue-400 transition-colors">
-              contact us
-            </Link>
-            <button
-              onClick={() => setLanguage(language === "ko" ? "en" : "ko")}
+            <Link 
+              href={language === "ko" ? "/about" : "/en/about"} 
               className="text-white hover:text-blue-400 transition-colors"
             >
-              한글/EN
-            </button>
+              {t.about}
+            </Link>
+            <Link 
+              href={language === "ko" ? "/solutions" : "/en/solutions"} 
+              className="text-white hover:text-blue-400 transition-colors"
+            >
+              {t.solution}
+            </Link>
+            <Link 
+              href={language === "ko" ? "/contact" : "/en/contact"} 
+              className="text-white hover:text-blue-400 transition-colors"
+            >
+              {t.contact}
+            </Link>
+            <div className="flex items-center gap-2 px-4 py-2 border border-white/20 rounded-md">
+              <button
+                onClick={() => language === "en" && toggleLanguage()}
+                className={`transition-colors ${
+                  language === "ko" ? "text-white font-semibold" : "text-gray-500 hover:text-gray-400"
+                }`}
+              >
+                KOR
+              </button>
+              <span className="text-white/30">/</span>
+              <button
+                onClick={() => language === "ko" && toggleLanguage()}
+                className={`transition-colors ${
+                  language === "en" ? "text-white font-semibold" : "text-gray-500 hover:text-gray-400"
+                }`}
+              >
+                EN
+              </button>
+            </div>
           </nav>
         </div>
       </div>
