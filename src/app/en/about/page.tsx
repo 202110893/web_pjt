@@ -1,5 +1,4 @@
 import { Header } from "@/components/header"
-import { NextSection } from "@/components/next-section"
 import { ScrollSection } from "@/components/scroll-section"
 import { HistorySection } from "@/components/history-section"
 
@@ -62,7 +61,6 @@ export default function AboutPageEN() {
       <Header />
       <ScrollSection title="Digital World Protected by AI" sentences={sentences} />
       <HistorySection histories={histories} />
-      <NextSection />
     </main>
   )
 }
