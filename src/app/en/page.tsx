@@ -1,3 +1,10 @@
 export default function Page() {
-  return <div>영문 Home 페이지 입니다.</div>;
+  return (
+    <div className="min-h-screen bg-black text-white flex items-center justify-center">
+      <div className="text-center">
+        <h1 className="text-4xl font-bold">/en 페이지 입니다.</h1>
+      </div>
+    </div>
+  )
 }
+

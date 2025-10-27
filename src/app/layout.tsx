@@ -1,7 +1,7 @@
 import type React from "react"
 import type { Metadata } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
-import { Analytics } from "@vercel/analytics/next"
+import { Analytics } from "@vercel/analytics/react"
 import { LanguageProvider } from "@/contexts/LanguageContext"
 import { Footer } from "@/components/footer"
 import "./globals.css"

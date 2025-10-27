@@ -9,12 +9,14 @@ export function Header() {
   const translations = {
     ko: {
       about: "회사소개",
+      team: "팀소개",
       solution: "솔루션",
       contact: "Contact Us",
       langButton: "EN",
     },
     en: {
       about: "About",
+      team: "Team",
       solution: "Solutions",
       contact: "Contact Us",
       langButton: "한글",
@@ -48,6 +50,12 @@ export function Header() {
               className="text-white hover:text-blue-400 transition-colors"
             >
               {t.about}
+            </Link>
+            <Link 
+              href={language === "ko" ? "/team" : "/en/team"} 
+              className="text-white hover:text-blue-400 transition-colors"
+            >
+              {t.team}
             </Link>
             <Link 
               href={language === "ko" ? "/solutions" : "/en/solutions"} 
