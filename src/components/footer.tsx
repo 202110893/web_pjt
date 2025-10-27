@@ -9,21 +9,21 @@ export function Footer() {
   const footerContent = {
     ko: {
       representative: "대표 : 신경아",
-      businessNumber: "사업자등록번호 : xxx-xx-xxxxx",
+      businessNumber: "사업자등록번호 : 469-88-02199",
       address: "주소 : 서울특별시 광진구 광장로 120 (건국대학교) 창의관동 312호",
-      email: "email: ??????",
-      tel: "TEL : 02-",
+      email: "email: everska@potatonet.ai",
+      tel: "TEL : 02-468-0118",
       fax: "FAX:",
-      copyright: "Copyright Potatonet all right reserved",
+      copyright: "Copyright © Potatonet all right reserved",
     },
     en: {
       representative: "CEO : Shin Kyung-ah",
-      businessNumber: "Business Registration No. : xxx-xx-xxxxx",
+      businessNumber: "Business Registration No. : 469-88-02199",
       address: "Address : Room 312, Gwangjin-gu, Seoul, Korea (Konkuk University) Creative Building",
-      email: "email: ??????",
-      tel: "TEL : 02-",
+      email: "email: everska@potatonet.ai",
+      tel: "TEL : 02-468-0118",
       fax: "FAX:",
-      copyright: "Copyright Potatonet all right reserved",
+      copyright: "Copyright © Potatonet all right reserved",
     },
   }
 

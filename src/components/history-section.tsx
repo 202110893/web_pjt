@@ -50,12 +50,12 @@ export function HistorySection({ histories }: HistorySectionProps) {
         <div className="relative">
           {/* Timeline line */}
           <div className="absolute left-0 md:left-32 top-0 bottom-0 w-0.5 bg-gray-700">
-            <div
+            {/* <div
               className="w-full bg-blue-600 transition-all duration-300"
               style={{
                 height: `${scrollProgress * 100}%`,
               }}
-            />
+            /> */}
           </div>
 
           {/* History items */}
