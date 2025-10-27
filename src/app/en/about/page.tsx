@@ -58,7 +58,6 @@ export default function AboutPageEN() {
 
   return (
     <main className="bg-black">
-      <Header />
       <ScrollSection title="Digital World Protected by AI" sentences={sentences} />
       <HistorySection histories={histories} />
     </main>

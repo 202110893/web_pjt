@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/next"
 import { LanguageProvider } from "@/contexts/LanguageContext"
 import { Footer } from "@/components/footer"
 import "./globals.css"
+import { Header } from "@/components/header"
 
 const _geist = Geist({ subsets: ["latin"] })
 const _geistMono = Geist_Mono({ subsets: ["latin"] })
@@ -24,6 +25,7 @@ export default function RootLayout({
     <html lang="ko">
       <body className={`font-sans antialiased`}>
         <LanguageProvider>
+          <Header />
           {children}
           <Footer />
         </LanguageProvider>

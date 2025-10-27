@@ -58,7 +58,6 @@ export default function Home() {
 
   return (
     <main className="bg-black">
-      <Header />
       <ScrollSection title="AI로 지키는 디지털 세상" sentences={sentences} />
       <HistorySection histories={histories} />
     </main>
