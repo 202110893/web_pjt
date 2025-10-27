@@ -4,9 +4,22 @@ import { HistorySection } from "@/components/history-section"
 
 export default function AboutPageEN() {
   const sentences = [
-    "Our vision is to create an environment where everyone can safely explore the digital world.",
-    "To achieve this, we develop innovative security solutions that detect and block malicious web threats using our proprietary concealment detection technology based on digital chain principles.",
-    "Our mission is to protect our customers' valuable data and privacy by providing reliable security services.",
+    {
+      text: "Digital World Protected by AI",
+      image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&q=80",
+    },
+    {
+      text: "Our mission is to protect our customers' valuable data and privacy\nby providing reliable security services.",
+      image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1920&q=80",
+    },
+    {
+      text: "Our vision is to create an environment where everyone can safely explore \n the digital world.",
+      image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&q=80",
+    },
+    {
+      text: "To achieve this, we develop innovative security solutions that detect\nand block malicious web threats using our proprietary concealment\ndetection technology based on digital chain principles.",
+      image: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1920&q=80",
+    },
   ]
 
   const histories = [
@@ -58,7 +71,7 @@ export default function AboutPageEN() {
 
   return (
     <main className="bg-black">
-      <ScrollSection title="Digital World Protected by AI" sentences={sentences} />
+      <ScrollSection sentences={sentences} />
       <HistorySection histories={histories} />
     </main>
   )

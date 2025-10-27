@@ -4,9 +4,22 @@ import { HistorySection } from "@/components/history-section"
 
 export default function Home() {
   const sentences = [
-    "우리의 비전은 모든 사람들이 안전하게\n디지털 세상을 탐험할 수 있는\n환경을 만드는 것입니다.",
-    "이를 위해 우리는 디지털 체인 원리를 이용한\n은닉탐지 원천기술을 활용해\n악성 웹을 감지하고 차단하는\n혁신적인 보안 솔루션을 개발합니다.",
-    "우리의 미션은 신뢰할 수 있는\n보안 서비스를 제공하여\n고객의 소중한 데이터와\n프라이버시를 지키는 것입니다.",
+    {
+      text: "AI로 지키는 디지털 세상",
+      image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&q=80",
+    },
+    {
+      text: "우리의 미션은 신뢰할 수 있는 보안 서비스를 \n제공하여 고객의 소중한 데이터와 프라이버시를 지키는 것입니다.",
+      image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1920&q=80",
+    },
+    {
+      text: "우리의 비전은 모든 사람들이 안전하게 디지털\n세상을 탐험할 수 있는 환경을 만드는 것입니다.",
+      image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&q=80",
+    },
+    {
+      text: "이를 위해 우리는 디지털 체인 원리를 이용한\n은닉탐지 원천 기술을 활용해 악성 웹을 감지하고 차단하는 혁신적인 보안 솔루션을 개발합니다.",
+      image: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1920&q=80",
+    },
   ]
 
   const histories = [
@@ -58,7 +71,7 @@ export default function Home() {
 
   return (
     <main className="bg-black">
-      <ScrollSection title="AI로 지키는 디지털 세상" sentences={sentences} />
+      <ScrollSection sentences={sentences} />
       <HistorySection histories={histories} />
     </main>
   )
