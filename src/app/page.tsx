@@ -1,3 +1,11 @@
+import DeepWebScene from "@/components/deep-web-scene"
+import Header from "@/components/Header"
+
 export default function Home() {
-  return <div>메인 페이지 입니다.</div>;
+  return (
+    <div className="h-[600vh]">
+      <Header />
+      <DeepWebScene />
+    </div>
+  )
 }
