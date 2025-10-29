@@ -3,10 +3,12 @@
 import Link from "next/link"
 import { useLanguage } from "@/contexts/LanguageContext"
 import { useState } from "react"
+import { usePathname } from "next/navigation"
 
 export function Header() {
   const { language, toggleLanguage } = useLanguage()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const pathname = usePathname()
 
   const translations = {
     ko: {
@@ -27,6 +29,14 @@ export function Header() {
 
   const t = translations[language]
 
+  // 현재 페이지가 활성 상태인지 확인하는 함수
+  const isActive = (path: string) => {
+    if (path === "/") {
+      return pathname === "/" || pathname === "/en"
+    }
+    return pathname === path || pathname === `/en${path}`
+  }
+
   return (
     <nav className="fixed top-0 left-0 right-0 z-30 bg-black/80 backdrop-blur-md border-b border-cyan-400/20">
       <div className="container mx-auto px-6 py-4 flex items-center">
@@ -46,31 +56,47 @@ export function Header() {
         <div className="hidden md:flex space-x-20 text-white flex-1 justify-end">
           <Link 
             href={language === "ko" ? "/about" : "/en/about"} 
-            className="hover:text-cyan-400 transition-all duration-300 hover:scale-105 relative group"
+            className={`hover:text-cyan-400 transition-all duration-300 hover:scale-105 relative group ${
+              isActive("/about") ? "text-cyan-400" : ""
+            }`}
           >
             {t.about}
-            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-cyan-400 transition-all duration-300 group-hover:w-full"></span>
+            <span className={`absolute -bottom-1 left-0 h-0.5 bg-cyan-400 transition-all duration-300 ${
+              isActive("/about") ? "w-full" : "w-0 group-hover:w-full"
+            }`}></span>
           </Link>
           <Link 
             href={language === "ko" ? "/solutions" : "/en/solutions"} 
-            className="hover:text-cyan-400 transition-all duration-300 hover:scale-105 relative group"
+            className={`hover:text-cyan-400 transition-all duration-300 hover:scale-105 relative group ${
+              isActive("/solutions") ? "text-cyan-400" : ""
+            }`}
           >
             {t.solution}
-            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-cyan-400 transition-all duration-300 group-hover:w-full"></span>
+            <span className={`absolute -bottom-1 left-0 h-0.5 bg-cyan-400 transition-all duration-300 ${
+              isActive("/solutions") ? "w-full" : "w-0 group-hover:w-full"
+            }`}></span>
           </Link>
           <Link 
             href={language === "ko" ? "/team" : "/en/team"} 
-            className="hover:text-cyan-400 transition-all duration-300 hover:scale-105 relative group"
+            className={`hover:text-cyan-400 transition-all duration-300 hover:scale-105 relative group ${
+              isActive("/team") ? "text-cyan-400" : ""
+            }`}
           >
             {t.team}
-            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-cyan-400 transition-all duration-300 group-hover:w-full"></span>
+            <span className={`absolute -bottom-1 left-0 h-0.5 bg-cyan-400 transition-all duration-300 ${
+              isActive("/team") ? "w-full" : "w-0 group-hover:w-full"
+            }`}></span>
           </Link>
           <Link 
             href={language === "ko" ? "/contact" : "/en/contact"} 
-            className="hover:text-cyan-400 transition-all duration-300 hover:scale-105 relative group"
+            className={`hover:text-cyan-400 transition-all duration-300 hover:scale-105 relative group ${
+              isActive("/contact") ? "text-cyan-400" : ""
+            }`}
           >
             {t.contact}
-            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-cyan-400 transition-all duration-300 group-hover:w-full"></span>
+            <span className={`absolute -bottom-1 left-0 h-0.5 bg-cyan-400 transition-all duration-300 ${
+              isActive("/contact") ? "w-full" : "w-0 group-hover:w-full"
+            }`}></span>
           </Link>
         </div>
 
@@ -78,7 +104,9 @@ export function Header() {
         <div className="hidden md:flex items-center space-x-2 ml-20">
           <button 
             onClick={() => language === "en" && toggleLanguage()}
-            className="text-white hover:text-cyan-400 transition-all duration-300 hover:scale-105 relative group"
+            className={`hover:text-cyan-400 transition-all duration-300 hover:scale-105 relative group ${
+              language === "ko" ? "text-white" : "text-gray-400"
+            }`}
           >
             한글
             <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-cyan-400 transition-all duration-300 group-hover:w-full"></span>
@@ -86,7 +114,9 @@ export function Header() {
           <span className="text-gray-400">|</span>
           <button 
             onClick={() => language === "ko" && toggleLanguage()}
-            className="text-gray-400 hover:text-cyan-400 transition-all duration-300 hover:scale-105 relative group"
+            className={`hover:text-cyan-400 transition-all duration-300 hover:scale-105 relative group ${
+              language === "en" ? "text-white" : "text-gray-400"
+            }`}
           >
             EN
             <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-cyan-400 transition-all duration-300 group-hover:w-full"></span>
@@ -114,25 +144,33 @@ export function Header() {
           <div className="container mx-auto px-6 py-4 space-y-4">
             <Link 
               href={language === "ko" ? "/about" : "/en/about"} 
-              className="block text-white hover:text-cyan-400 transition-colors py-2"
+              className={`block transition-colors py-2 ${
+                isActive("/about") ? "text-cyan-400" : "text-white hover:text-cyan-400"
+              }`}
             >
               {t.about}
             </Link>
             <Link 
               href={language === "ko" ? "/solutions" : "/en/solutions"} 
-              className="block text-white hover:text-cyan-400 transition-colors py-2"
+              className={`block transition-colors py-2 ${
+                isActive("/solutions") ? "text-cyan-400" : "text-white hover:text-cyan-400"
+              }`}
             >
               {t.solution}
             </Link>
             <Link 
               href={language === "ko" ? "/team" : "/en/team"} 
-              className="block text-white hover:text-cyan-400 transition-colors py-2"
+              className={`block transition-colors py-2 ${
+                isActive("/team") ? "text-cyan-400" : "text-white hover:text-cyan-400"
+              }`}
             >
               {t.team}
             </Link>
             <Link 
               href={language === "ko" ? "/contact" : "/en/contact"} 
-              className="block text-white hover:text-cyan-400 transition-colors py-2"
+              className={`block transition-colors py-2 ${
+                isActive("/contact") ? "text-cyan-400" : "text-white hover:text-cyan-400"
+              }`}
             >
               {t.contact}
             </Link>
@@ -143,14 +181,18 @@ export function Header() {
                 <span className="text-gray-400 text-sm">언어 선택:</span>
                 <button 
                   onClick={() => language === "en" && toggleLanguage()}
-                  className="text-white hover:text-cyan-400 transition-colors"
+                  className={`hover:text-cyan-400 transition-colors ${
+                    language === "ko" ? "text-white" : "text-gray-400"
+                  }`}
                 >
                   한글
                 </button>
                 <span className="text-gray-400">|</span>
                 <button 
                   onClick={() => language === "ko" && toggleLanguage()}
-                  className="text-gray-400 hover:text-cyan-400 transition-colors"
+                  className={`hover:text-cyan-400 transition-colors ${
+                    language === "en" ? "text-white" : "text-gray-400"
+                  }`}
                 >
                   EN
                 </button>
