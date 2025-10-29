@@ -24,49 +24,59 @@ export default function Iceberg() {
 
   return (
     <group>
-      {/* Top part (visible web) */}
-      <mesh ref={topRef} position={[0, 0.5, 0]}>
-        <coneGeometry args={[2.2, 2.6, 6]} />
+      {/* Top part (visible web) - 이글루 스타일 - 넓고 낮게 */}
+      <mesh ref={topRef} position={[0, 1.0, 0]}>
+        <coneGeometry args={[3.0, 1.2, 8]} />
         <meshStandardMaterial
-          color="#00d4ff"
-          emissive="#00d4ff"
-          emissiveIntensity={0.3}
-          wireframe
+          color="#87CEEB"
+          metalness={0.1}
+          roughness={0.2}
           transparent
-          opacity={0.8}
+          opacity={0.9}
         />
       </mesh>
 
-      {/* Solid top part */}
-      <mesh position={[0, 0.5, 0]}>
-        <coneGeometry args={[2.1, 2.5, 6]} />
-        <meshStandardMaterial color="#003355" transparent opacity={0.3} />
-      </mesh>
-
-      {/* Bottom part (deep web) */}
-      <mesh ref={bottomRef} position={[0, -2, 0]}>
-        <coneGeometry args={[3.0, 4.5, 6]} />
+      {/* Top part inner glow */}
+      <mesh position={[0, 1.0001, 0]}>
+        <coneGeometry args={[2.9, 1.2, 8]} />
         <meshStandardMaterial
-          color="#0088ff"
-          emissive="#0088ff"
-          emissiveIntensity={0.2}
-          wireframe
+          color="#B0E0E6"
+          emissive="#B0E0E6"
+          emissiveIntensity={0.3}
           transparent
           opacity={0.6}
         />
       </mesh>
 
-      {/* Solid bottom part */}
-      <mesh position={[0, -2, 0]}>
-        <coneGeometry args={[2.9, 4.4, 6]} />
-        <meshStandardMaterial color="#001a33" transparent opacity={0.2} />
+      {/* Bottom part (deep web) - 이글루 스타일 - 상하반전 - 예전 크기 */}
+      <mesh ref={bottomRef} position={[0, -2, 0]} rotation={[Math.PI, 0, 0]}>
+        <coneGeometry args={[3.0, 3.0, 8]} />
+        <meshStandardMaterial
+          color="#4682B4"
+          metalness={0.2}
+          roughness={0.3}
+          transparent
+          opacity={0.8}
+        />
       </mesh>
 
-      {/* Connection lines */}
-      {[0, 1, 2, 3, 4, 5].map((i) => {
-        const angle = (i / 6) * Math.PI * 2
-        const x1 = Math.cos(angle) * 2.2
-        const z1 = Math.sin(angle) * 2.2
+      {/* Bottom part inner glow - 상하반전 - 예전 크기 */}
+      <mesh position={[0, -2, 0]} rotation={[Math.PI, 0, 0]}>
+        <coneGeometry args={[2.8, 2.8, 8]} />
+        <meshStandardMaterial
+          color="#5F9EA0"
+          emissive="#5F9EA0"
+          emissiveIntensity={0.2}
+          transparent
+          opacity={0.5}
+        />
+      </mesh>
+
+      {/* Connection lines - 부드러운 연결 */}
+      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
+        const angle = (i / 8) * Math.PI * 2
+        const x1 = Math.cos(angle) * 3.0
+        const z1 = Math.sin(angle) * 3.0
         const x2 = Math.cos(angle) * 3.0
         const z2 = Math.sin(angle) * 3.0
 
@@ -76,27 +86,54 @@ export default function Iceberg() {
               <bufferAttribute
                 attach="attributes-position"
                 count={2}
-                array={new Float32Array([x1, -0.5, z1, x2, -4, z2])}
+                array={new Float32Array([x1, 0.0, z1, x2, -3.5, z2])}
                 itemSize={3}
               />
             </bufferGeometry>
-            <lineBasicMaterial color="#00d4ff" transparent opacity={0.3} />
+            <lineBasicMaterial color="#87CEEB" transparent opacity={0.4} />
           </line>
         )
       })}
 
-      {/* Particles around iceberg */}
+      {/* 물 표면선 */}
+      <line>
+        <bufferGeometry>
+          <bufferAttribute
+            attach="attributes-position"
+            count={2}
+            array={new Float32Array([-5, 0, -5, 5, 0, 5])}
+            itemSize={3}
+          />
+        </bufferGeometry>
+        <lineBasicMaterial color="#87CEEB" transparent opacity={0.6} />
+      </line>
+
+      {/* Snow particles around iceberg */}
       <points>
         <bufferGeometry>
           <bufferAttribute
             attach="attributes-position"
-            count={100}
-            array={new Float32Array(Array.from({ length: 300 }, () => (Math.random() - 0.5) * 10))}
+            count={80}
+            array={new Float32Array(Array.from({ length: 240 }, () => (Math.random() - 0.5) * 12))}
             itemSize={3}
           />
         </bufferGeometry>
-        <pointsMaterial size={0.05} color="#00d4ff" transparent opacity={0.6} sizeAttenuation />
+        <pointsMaterial size={0.08} color="#E6F3FF" transparent opacity={0.7} sizeAttenuation />
       </points>
+
+      {/* Ice sparkles */}
+      <points>
+        <bufferGeometry>
+          <bufferAttribute
+            attach="attributes-position"
+            count={30}
+            array={new Float32Array(Array.from({ length: 90 }, () => (Math.random() - 0.5) * 8))}
+            itemSize={3}
+          />
+        </bufferGeometry>
+        <pointsMaterial size={0.12} color="#B0E0E6" transparent opacity={0.8} sizeAttenuation />
+      </points>
+
     </group>
   )
 }
