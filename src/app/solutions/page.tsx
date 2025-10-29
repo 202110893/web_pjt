@@ -3,7 +3,9 @@
 import { Shield, Eye, Zap, Globe, Search, Lock } from "lucide-react"
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import Header from "@/components/Header"
+
+import { Header } from "@/components/header"
+
 
 const OlpemiSolutionsPage = () => {
   const solutions = [
