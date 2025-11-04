@@ -3,30 +3,6 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* 커스텀 커서 스타일 - 도넛 모양 통일 */
-body {
-  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="%23ffffff" stroke-width="3"/><circle cx="10" cy="10" r="4" fill="%23ffffff"/></svg>'), auto;
-}
-
-/* 링크에 대한 커서 - 청록색 도넛 */
-a {
-  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="%2300ffff" stroke-width="3"/><circle cx="10" cy="10" r="4" fill="%2300ffff"/></svg>'), pointer;
-}
-
-/* 버튼에 대한 커서 - 빨간색 도넛 */
-button {
-  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="%23ff6b6b" stroke-width="3"/><circle cx="10" cy="10" r="4" fill="%23ff6b6b"/></svg>'), pointer;
-}
-
-/* 3D 요소에 대한 커서 - 하늘색 도넛 */
-canvas {
-  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="%2387ceeb" stroke-width="3"/><circle cx="10" cy="10" r="4" fill="%2387ceeb"/></svg>'), grab;
-}
-
-canvas:active {
-  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="%2387ceeb" stroke-width="3"/><circle cx="10" cy="10" r="4" fill="%2387ceeb"/></svg>'), grabbing;
-}
-
 :root {
   --background: oklch(0.12 0.01 240);
   --foreground: oklch(0.95 0.02 240);

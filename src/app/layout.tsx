@@ -5,7 +5,6 @@ import { LanguageProvider } from "@/contexts/LanguageContext"
 import { Footer } from "@/components/footer"
 import "./globals.css"
 import { Header } from "@/components/header"
-import ConditionalFooter from "@/components/ConditionalFooter"
 
 const _geist = Geist({ subsets: ["latin"] })
 const _geistMono = Geist_Mono({ subsets: ["latin"] })
@@ -27,7 +26,7 @@ export default function RootLayout({
         <LanguageProvider>
           <Header />
           {children}
-          <ConditionalFooter />
+          <Footer />
         </LanguageProvider>
       </body>
     </html>
